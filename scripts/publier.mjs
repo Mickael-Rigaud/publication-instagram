@@ -117,7 +117,13 @@ async function creerConteneur(igId, type, medias, legende, jeton) {
   }
   const m = medias[0];
   if (type === 'reel') {
-    return (await graph('POST', `/${igId}/media`, { media_type: 'REELS', video_url: m.url, share_to_feed: 'true', ...cap }, jeton)).id;
+    // Un deuxième visuel image sur un reel, c'est sa couverture : ce qui
+    // s'affiche dans la grille du profil et dans l'onglet Reels. Sans elle,
+    // Instagram découpe une image au hasard dans la vidéo. Attendue en 9:16 ;
+    // quand le reel part aussi au fil, Instagram en garde le carré central.
+    const couverture = medias.slice(1).find(v => v.type === 'image');
+    const vignette = couverture ? { cover_url: couverture.url } : {};
+    return (await graph('POST', `/${igId}/media`, { media_type: 'REELS', video_url: m.url, share_to_feed: 'true', ...vignette, ...cap }, jeton)).id;
   }
   if (type === 'story') {
     const p = m.type === 'video' ? { video_url: m.url } : { image_url: m.url };
@@ -130,6 +136,8 @@ async function creerConteneur(igId, type, medias, legende, jeton) {
 // (autorisation pages_manage_posts, ajoutée le 12/10/2026).
 // Plusieurs images → photos déposées sans être publiées, puis un seul post qui
 // les rassemble. Une vidéo part en vidéo. Une story ne part pas sur Facebook.
+// La couverture d'un reel ne part pas ici : Facebook ne prend que medias[0],
+// donc la vidéo, et choisit sa vignette lui-même.
 async function publierFacebook(pageId, type, medias, legende, jeton) {
   if (type === 'story') return null;
   const m = medias[0];

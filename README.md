@@ -28,6 +28,12 @@ Ce dépôt publie automatiquement sur Instagram, par l'API Meta, sans aucun serv
 
 - `type` : `image`, `carrousel` (2 à 10 médias), `reel` (vidéo) ou `story`.
 - `statut` : `brouillon`, puis `valide` pour autoriser l'envoi. Le script écrit ensuite `en_cours`, puis `publie` (avec le lien) ou `erreur` (avec le message).
+- Sur un **reel**, le premier visuel est la vidéo. Un deuxième visuel image,
+  s'il y en a un, sert de **couverture** : c'est ce qui s'affiche dans la grille
+  du profil et dans l'onglet Reels. Sans lui, Instagram découpe une image au
+  hasard dans la vidéo. À fournir en JPEG 9:16 (1080×1920) ; quand le reel part
+  aussi au fil, Instagram n'en garde que le carré central, donc l'essentiel doit
+  y tenir. Facebook ignore cette couverture et choisit sa vignette lui-même.
 - Les images doivent être en **JPEG**, au format portrait 4:5 jusqu'à paysage 1.91:1, et peser 8 Mo maximum.
 
 Si une publication reste bloquée en `en_cours`, le passage s'est interrompu en plein envoi. Vérifiez sur Instagram si elle est partie avant de la remettre en `valide`.
