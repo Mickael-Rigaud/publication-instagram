@@ -13,10 +13,13 @@ R = ICI / "rendu2"; R.mkdir(exist_ok=True)
 MEDIAS = ICI.parent.parent / "medias"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 LOGOS = pathlib.Path(r"C:\Users\elodi\OneDrive\Espace commun\Claude\logo-la-reference-courtage")
-shutil.copy(LOGOS / "logo-la-reference-courtage.svg", R / "logo.svg")
-shutil.copy(LOGOS / "logo-la-reference-courtage-fond-fonce.svg", R / "logo-fonce.svg")
+# Depuis le 17/12/2026 : le logo « by Pretto » (nouveau logo officiel).
+shutil.copy(LOGOS / "logo-lrc-by-pretto.svg", R / "logo.svg")
+shutil.copy(LOGOS / "logo-lrc-by-pretto-fond-fonce.svg", R / "logo-fonce.svg")
 shutil.copy(ICI / "portrait-mickael.jpg", R / "portrait-mickael.jpg")
-CTA = ICI / "elodie" / "9.png"
+CTA = ICI / "elodie-by-pretto" / "9.png"   # visuel d'Élodie, logo remplacé par « by Pretto »
+# Suffixe des fichiers publiés : un nom neuf, pour sortir du cache de GitHub Pages.
+SUFFIXE = "-bp"
 
 BASE = """*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}
 body{font-family:Arial,Helvetica,sans-serif;position:relative}
@@ -133,7 +136,7 @@ def main():
                 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                                 "--window-size=1080,1350", f"--screenshot={png}", h.as_uri()], check=True,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            Image.open(png).convert("RGB").save(MEDIAS / f"{slug}-{i}.jpg", quality=92)
+            Image.open(png).convert("RGB").save(MEDIAS / f"{slug}{SUFFIXE}-{i}.jpg", quality=92)
 
 if __name__ == "__main__":
     main()
